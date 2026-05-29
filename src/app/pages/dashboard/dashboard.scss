@@ -1,0 +1,10 @@
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.summary-row:last-child {
+  border-bottom: 0;
+}

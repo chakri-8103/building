@@ -1,1 +1,108 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  color: #1d2733;
+  background: #f4f6f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  margin: 0;
+  color: #1d2733;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.page-subtitle {
+  margin: 6px 0 0;
+  color: #687586;
+}
+
+.metric-card,
+.panel-card {
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(31, 47, 70, 0.06);
+}
+
+.metric-card {
+  padding: 18px;
+}
+
+.metric-label {
+  color: #687586;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.metric-value {
+  margin-top: 8px;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.metric-note {
+  margin-top: 8px;
+  color: #1f9d55;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.panel-card {
+  padding: 18px;
+}
+
+.panel-title {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  color: #687586;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.status-pill {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-success {
+  background: #e8f7ef;
+  color: #1f7a45;
+}
+
+.status-warning {
+  background: #fff3d8;
+  color: #946200;
+}
+
+.status-info {
+  background: #eaf2ff;
+  color: #1266f1;
+}
+
+@media (max-width: 575.98px) {
+  .page-header {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,16 @@
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #dfe5ec;
+  color: #687586;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+  .app-footer {
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+}

@@ -10,6 +10,8 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+pnpm-debug.log
+*.log
 
 # IDEs and editors
 .idea/
@@ -30,7 +32,7 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/.angular/cache
+/.angular
 .sass-cache/
 /connect.lock
 /coverage
@@ -38,6 +40,9 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+.env
+.env.*
+!.env.example
 
 # System files
 .DS_Store

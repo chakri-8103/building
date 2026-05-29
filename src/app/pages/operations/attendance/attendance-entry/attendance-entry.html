@@ -1,0 +1,65 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Attendance</h1>
+    <p class="page-subtitle">Mark daily attendance by building and worker.</p>
+  </div>
+  <a class="btn btn-outline-primary" routerLink="/attendance/history">View History</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="panel-card">
+      <h2 class="panel-title">Entry Details</h2>
+      <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input class="form-control" type="date" value="2026-05-29" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Building</label>
+        <select class="form-select">
+          <option>Green Heights</option>
+          <option>Lotus Residency</option>
+          <option>Metro Plaza</option>
+        </select>
+      </div>
+      <button class="btn btn-primary w-100">Save Attendance</button>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="panel-card">
+      <h2 class="panel-title">Worker Attendance</h2>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Worker</th>
+              <th>Rate</th>
+              <th>Status</th>
+              <th>Hours</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Suresh Yadav</td>
+              <td>₹850</td>
+              <td><span class="status-pill status-success">Present</span></td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <td>Mahesh Naik</td>
+              <td>₹800</td>
+              <td><span class="status-pill status-warning">Half Day</span></td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>Ali Khan</td>
+              <td>₹900</td>
+              <td><span class="status-pill status-info">Present</span></td>
+              <td>8</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

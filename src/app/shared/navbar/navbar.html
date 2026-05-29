@@ -1,0 +1,65 @@
+<nav class="topbar navbar navbar-expand-lg">
+  <div class="container-fluid px-3 px-lg-4">
+    <a class="navbar-brand" routerLink="/dashboard">
+      <span class="brand-mark">CM</span>
+      <span class="brand-text">Construction Manager</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="mainNavbar" class="collapse navbar-collapse">
+      <ul class="navbar-nav mx-lg-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/buildings" routerLinkActive="active">Buildings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/people" routerLinkActive="active">People</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/attendance" routerLinkActive="active">Attendance</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/transactions" routerLinkActive="active">Transactions</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            routerLinkActive="active"
+          >
+            Reports
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/reports/people">People Report</a></li>
+            <li><a class="dropdown-item" routerLink="/reports/buildings">Building Report</a></li>
+            <li><a class="dropdown-item" routerLink="/reports/financial">Financial Report</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/settings" routerLinkActive="active">Settings</a>
+        </li>
+      </ul>
+
+      <div class="user-chip">
+        <span class="status-dot"></span>
+        <span>Admin</span>
+      </div>
+    </div>
+  </div>
+</nav>
