@@ -1,59 +1,98 @@
-# ConstructionManagement
+# Construction Management MVP
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.2.
+Angular-first construction management app for Pedha Mastris.
 
-## Development server
+## MVP Stack
 
-To start a local development server, run:
-
-```bash
-ng serve
+```text
+Angular
+Google Sign In
+Google Apps Script
+Google Spreadsheet
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Keep this version simple. Do not add Node.js, PostgreSQL, Prisma, JWT, refresh tokens, or a complex backend for the MVP.
 
-## Code scaffolding
+## Current Focus
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Build the Angular screens first:
 
-```bash
-ng generate component component-name
+1. Dashboard
+2. Sidebar and layout
+3. Buildings
+4. People
+5. Attendance
+6. Transactions
+
+Google login can be completed after the core screens are ready. The app currently allows protected screens while the Google OAuth client ID is still a placeholder. After the real client ID is added, the auth guard will require login automatically.
+
+## Data Flow
+
+```text
+Login
+Google email
+Check allowed email
+Check spreadsheet mapping
+Find spreadsheet ID
+Load data
+Show Buildings, People, Attendance, Transactions
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Example:
 
-```bash
-ng generate --help
+```text
+janapaneedichakradhar@gmail.com -> Dashboard
+other@gmail.com -> Access Denied
 ```
 
-## Building
+For the MVP, only this email is allowed:
 
-To build the project run:
-
-```bash
-ng build
+```text
+janapaneedichakradhar@gmail.com
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Later, `allowedEmails` can be loaded from Google Spreadsheet or Apps Script instead of being hardcoded in the Angular environment file.
 
-## Running unit tests
+## Google Login Setup
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Create the OAuth client one time:
 
-```bash
-ng test
+1. Open Google Cloud Console.
+2. Create or select a project.
+3. Configure OAuth consent screen.
+4. Create an OAuth Client ID for a web application.
+5. Add `http://localhost:4200` to authorized JavaScript origins.
+6. Copy the client ID.
+7. Paste it in `src/environments/environment.ts`.
+
+```ts
+export const environment = {
+  production: false,
+  googleClientId: 'YOUR_GOOGLE_CLIENT_ID',
+  allowedEmails: ['janapaneedichakradhar@gmail.com'],
+};
 ```
 
-## Running end-to-end tests
+Replace `YOUR_GOOGLE_CLIENT_ID` with the real value:
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```ts
+export const environment = {
+  production: false,
+  googleClientId: '1234567890-example.apps.googleusercontent.com',
+  allowedEmails: ['janapaneedichakradhar@gmail.com'],
+};
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Development
 
-## Additional Resources
+Use `npm.cmd` on Windows PowerShell because script execution policy may block `npm`.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```powershell
+npm.cmd run start -- --host localhost --port 4200
+```
+
+Build:
+
+```powershell
+npm.cmd run build
+```

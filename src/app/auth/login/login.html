@@ -1,19 +1,39 @@
-<section class="login-page">
-  <div class="login-card">
-    <div class="brand-badge">CM</div>
-    <h1>Construction Management</h1>
-    <p>Sign in to manage sites, people, attendance, and payments.</p>
+<div class="login-wrapper d-flex align-items-center justify-content-center min-vh-100">
+  <div class="login-card card shadow-lg border-0 p-4 p-md-5">
+    <div class="text-center mb-4">
+      <div class="brand-icon mb-3">
+        CM
+      </div>
+      <h2 class="fw-bold text-dark mb-1">Construction MS</h2>
+      <p class="text-muted small">Digital Notebook for Pedha Mastris</p>
+    </div>
 
-    <form>
-      <div class="mb-3">
-        <label class="form-label" for="email">Email</label>
-        <input id="email" class="form-control" type="email" value="admin@example.com" />
-      </div>
-      <div class="mb-3">
-        <label class="form-label" for="password">Password</label>
-        <input id="password" class="form-control" type="password" value="password" />
-      </div>
-      <button class="btn btn-primary w-100" type="button">Login</button>
-    </form>
+    <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show small" role="alert" aria-live="assertive">
+      <strong *ngIf="errorTitle" class="d-block mb-1">{{ errorTitle }}</strong>
+      {{ errorMessage }}
+      <button type="button" class="btn-close" aria-label="Close" (click)="clearError()"></button>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-google w-100 d-flex align-items-center justify-content-center gap-3 py-3 fw-semibold"
+      (click)="signInWithGoogle()"
+      [disabled]="loading"
+    >
+      <ng-container *ngIf="loading; else signInLabel">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        <span>Signing in...</span>
+      </ng-container>
+      <ng-template #signInLabel>
+        <span class="google-mark" aria-hidden="true">G</span>
+        <span>Sign in with Google</span>
+      </ng-template>
+    </button>
+
+    <div class="text-center mt-4">
+      <small class="text-muted">
+        Authorized users only. Access is restricted to registered Pedha Mastris.
+      </small>
+    </div>
   </div>
-</section>
+</div>

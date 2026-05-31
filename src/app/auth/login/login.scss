@@ -1,39 +1,51 @@
-.login-page {
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
+.login-wrapper {
   padding: 24px;
-  background: linear-gradient(135deg, #f4f6f9 0%, #e8f7ef 100%);
+  background:
+    radial-gradient(circle at top left, rgba(31, 157, 85, 0.12), transparent 34%),
+    linear-gradient(135deg, #f4f6f9 0%, #e8f7ef 100%);
 }
 
 .login-card {
   width: min(100%, 420px);
-  padding: 30px;
   border: 1px solid #dfe5ec;
   border-radius: 8px;
   background: #ffffff;
-  box-shadow: 0 22px 60px rgba(31, 47, 70, 0.14);
 }
 
-.brand-badge {
+.brand-icon,
+.google-mark {
   display: inline-flex;
-  width: 48px;
-  height: 48px;
   align-items: center;
   justify-content: center;
+  font-weight: 800;
+}
+
+.brand-icon {
+  width: 56px;
+  height: 56px;
+  margin-inline: auto;
   border-radius: 8px;
   background: #1266f1;
   color: #ffffff;
-  font-weight: 800;
 }
 
-h1 {
-  margin: 18px 0 8px;
-  font-size: 1.8rem;
-  font-weight: 800;
+.btn-google {
+  min-height: 52px;
+  border: 1px solid #dfe5ec;
+  background: #ffffff;
+  color: #1d2733;
 }
 
-p {
-  margin-bottom: 22px;
-  color: #687586;
+.btn-google:hover:not(:disabled) {
+  border-color: #1266f1;
+  color: #1266f1;
+}
+
+.google-mark {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #dfe5ec;
+  border-radius: 50%;
+  color: #4285f4;
+  font-size: 0.95rem;
 }
