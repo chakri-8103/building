@@ -1,6 +1,6 @@
 <nav class="topbar navbar navbar-expand-lg">
   <div class="container-fluid px-3 px-lg-4">
-    <a class="navbar-brand" routerLink="/dashboard">
+    <a class="navbar-brand" [routerLink]="isSuperAdmin ? '/super-admin/dashboard' : '/dashboard'">
       <span class="brand-mark">CM</span>
       <span class="brand-text">Construction Manager</span>
     </a>
@@ -20,21 +20,35 @@
     <div id="mainNavbar" class="collapse navbar-collapse">
       <ul class="navbar-nav mx-lg-auto">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+          <a class="nav-link" [routerLink]="isSuperAdmin ? '/super-admin/dashboard' : '/dashboard'" routerLinkActive="active">Dashboard</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/buildings" routerLinkActive="active">Buildings</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/people" routerLinkActive="active">People</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/attendance" routerLinkActive="active">Attendance</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/transactions" routerLinkActive="active">Transactions</a>
-        </li>
-        <li class="nav-item dropdown">
+
+        <ng-container *ngIf="isSuperAdmin; else clientMenu">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/super-admin/customers" routerLinkActive="active">Customers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/super-admin/subscriptions" routerLinkActive="active">Subscriptions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/super-admin/settings" routerLinkActive="active">Settings</a>
+          </li>
+        </ng-container>
+
+        <ng-template #clientMenu>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/buildings" routerLinkActive="active">Buildings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/people" routerLinkActive="active">People</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/attendance" routerLinkActive="active">Attendance</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/transactions" routerLinkActive="active">Transactions</a>
+          </li>
+          <li class="nav-item dropdown">
           <a
             class="nav-link dropdown-toggle"
             href="#"
@@ -50,15 +64,19 @@
             <li><a class="dropdown-item" routerLink="/reports/buildings">Building Report</a></li>
             <li><a class="dropdown-item" routerLink="/reports/financial">Financial Report</a></li>
           </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/settings" routerLinkActive="active">Settings</a>
-        </li>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/settings" routerLinkActive="active">Settings</a>
+          </li>
+        </ng-template>
       </ul>
 
       <div class="user-chip">
         <span class="status-dot"></span>
-        <span>Admin</span>
+        <span class="user-chip-text">
+          <strong>{{ user?.displayName || userLabel }}</strong>
+          <small>{{ user?.email }}</small>
+        </span>
       </div>
     </div>
   </div>

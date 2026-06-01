@@ -17,3 +17,21 @@ export const authGuard: CanActivateFn = (route, state) => {
 };
 
 export const authChildGuard: CanActivateChildFn = (route, state) => authGuard(route, state);
+
+export const superAdminGuard: CanActivateFn = () => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  return authService.isSuperAdmin || router.createUrlTree(['/dashboard']);
+};
+
+export const superAdminChildGuard: CanActivateChildFn = (route, state) => superAdminGuard(route, state);
+
+export const clientGuard: CanActivateFn = () => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  return authService.isClient || router.createUrlTree(['/super-admin/dashboard']);
+};
+
+export const clientChildGuard: CanActivateChildFn = (route, state) => clientGuard(route, state);

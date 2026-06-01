@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authChildGuard, authGuard } from './guards/auth-guard';
+import { authChildGuard, authGuard, clientChildGuard, clientGuard, superAdminChildGuard, superAdminGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -13,9 +13,39 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/login/login').then((m) => m.Login)
   },
   {
+    path: 'admin',
+    redirectTo: 'super-admin/dashboard',
+  },
+  {
+    path: 'super-admin',
+    canActivate: [authGuard, superAdminGuard],
+    canActivateChild: [authChildGuard, superAdminChildGuard],
+    loadComponent: () => import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard)
+      },
+      {
+        path: 'customers',
+        loadComponent: () =>
+          import('./pages/super-admin/customers/customer-list/customer-list').then((m) => m.CustomerList)
+      },
+      {
+        path: 'subscriptions',
+        loadComponent: () =>
+          import('./pages/super-admin/subscriptions/subscription-list/subscription-list').then((m) => m.SubscriptionList)
+      },
+      {
+        path: 'settings',
+        loadComponent: () => import('./pages/settings/settings').then((m) => m.Settings)
+      }
+    ]
+  },
+  {
     path: '',
-    canActivate: [authGuard],
-    canActivateChild: [authChildGuard],
+    canActivate: [authGuard, clientGuard],
+    canActivateChild: [authChildGuard, clientChildGuard],
     loadComponent: () => import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
     children: [
       {

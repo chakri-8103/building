@@ -74,6 +74,22 @@
   font-weight: 600;
 }
 
+.user-chip-text {
+  display: grid;
+  gap: 1px;
+  line-height: 1.1;
+}
+
+.user-chip-text small {
+  max-width: 190px;
+  overflow: hidden;
+  color: #6c7886;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .status-dot {
   width: 9px;
   height: 9px;

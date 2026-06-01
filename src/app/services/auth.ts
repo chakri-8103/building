@@ -4,12 +4,39 @@ import { environment } from '../../environments/environment';
 
 declare const google: any;
 
+export type AppUserRole = 'super-admin' | 'client';
+
+export type CustomerStatus = 'active' | 'inactive';
+
+export interface CustomerRegistryEntry {
+  customerId: string;
+  name: string;
+  email: string;
+  companyName: string;
+  spreadsheetId: string;
+  status: CustomerStatus;
+}
+
+type CustomerRegistrySource = CustomerRegistryEntry | string;
+
 export interface AppUser {
   uid: string;
   email: string;
   displayName: string;
   photoURL: string;
   idToken: string;
+  role: AppUserRole;
+  customerId?: string;
+  companyName?: string;
+  spreadsheetId?: string;
+}
+
+export interface AuthorizedAccount {
+  email: string;
+  role: AppUserRole;
+  status: CustomerStatus;
+  companyName?: string;
+  spreadsheetId?: string;
 }
 
 @Injectable({
@@ -26,7 +53,13 @@ export class AuthService {
 
     if (storedUser) {
       try {
-        this.currentUserValue = JSON.parse(storedUser) as AppUser;
+        this.currentUserValue = this.normalizeStoredUser(JSON.parse(storedUser) as AppUser);
+        if (this.isAllowedEmail(this.currentUserValue.email)) {
+          localStorage.setItem(this.storageKey, JSON.stringify(this.currentUserValue));
+        } else {
+          this.currentUserValue = null;
+          localStorage.removeItem(this.storageKey);
+        }
       } catch {
         localStorage.removeItem(this.storageKey);
       }
@@ -41,12 +74,65 @@ export class AuthService {
     return !!this.currentUserValue;
   }
 
+  get isSuperAdmin(): boolean {
+    return this.currentUserValue?.role === 'super-admin';
+  }
+
+  get isClient(): boolean {
+    return this.currentUserValue?.role === 'client';
+  }
+
   get isGoogleLoginConfigured(): boolean {
     return this.googleClientId !== this.googleClientIdPlaceholder;
   }
 
   isAllowedEmail(email: string): boolean {
-    return environment.allowedEmails.some((allowedEmail) => allowedEmail.toLowerCase() === email.toLowerCase());
+    return this.isSuperAdminEmail(email) || !!this.findActiveCustomer(email);
+  }
+
+  getDefaultRoute(): string {
+    return this.isSuperAdmin ? '/super-admin/dashboard' : '/dashboard';
+  }
+
+  getAuthorizedAccounts(): AuthorizedAccount[] {
+    const accountsByEmail = new Map<string, AuthorizedAccount>();
+
+    this.getCustomers().forEach((customer) => {
+      accountsByEmail.set(customer.email.toLowerCase(), {
+        email: customer.email,
+        role: 'client',
+        status: customer.status,
+        companyName: customer.companyName,
+        spreadsheetId: customer.spreadsheetId,
+      });
+    });
+
+    environment.superAdminEmails.forEach((email) => {
+      accountsByEmail.set(email.toLowerCase(), {
+        email,
+        role: 'super-admin',
+        status: 'active',
+      });
+    });
+
+    return Array.from(accountsByEmail.values());
+  }
+
+  getCustomers(): CustomerRegistryEntry[] {
+    return (environment.customerRegistry as CustomerRegistrySource[]).map((customer, index) => {
+      if (typeof customer !== 'string') {
+        return customer;
+      }
+
+      return {
+        customerId: `MVP-${index + 1}`,
+        name: customer,
+        email: customer,
+        companyName: 'MVP Client',
+        spreadsheetId: '',
+        status: 'active',
+      };
+    });
   }
 
   signInWithGoogle(): Promise<AppUser> {
@@ -120,12 +206,17 @@ export class AuthService {
     }
 
     const info = await response.json();
+    const customer = this.findActiveCustomer(info.email);
     const user: AppUser = {
       uid: info.sub,
       email: info.email,
       displayName: info.name,
       photoURL: info.picture,
       idToken: accessToken,
+      role: this.isSuperAdminEmail(info.email) ? 'super-admin' : 'client',
+      customerId: customer?.customerId,
+      companyName: customer?.companyName,
+      spreadsheetId: customer?.spreadsheetId,
     };
 
     if (!this.isAllowedEmail(user.email)) {
@@ -151,5 +242,30 @@ export class AuthService {
       default:
         return error || 'Google sign-in failed. Please try again.';
     }
+  }
+
+  private normalizeStoredUser(user: AppUser): AppUser {
+    const customer = this.findActiveCustomer(user.email);
+    const oldRole = user.role as AppUserRole | 'admin' | 'user' | undefined;
+
+    return {
+      ...user,
+      role: this.isSuperAdminEmail(user.email) || oldRole === 'admin' ? 'super-admin' : 'client',
+      customerId: customer?.customerId || user.customerId,
+      companyName: customer?.companyName || user.companyName,
+      spreadsheetId: customer?.spreadsheetId || user.spreadsheetId,
+    };
+  }
+
+  private findActiveCustomer(email: string): CustomerRegistryEntry | undefined {
+    return this.getCustomers().find((customer) => this.sameEmail(customer.email, email) && customer.status === 'active');
+  }
+
+  private isSuperAdminEmail(email: string): boolean {
+    return environment.superAdminEmails.some((superAdminEmail) => this.sameEmail(superAdminEmail, email));
+  }
+
+  private sameEmail(left: string, right: string): boolean {
+    return left.toLowerCase() === right.toLowerCase();
   }
 }

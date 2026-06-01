@@ -24,7 +24,7 @@ export class Login implements OnInit {
 
   ngOnInit(): void {
     if (this.authService.isLoggedIn) {
-      this.router.navigateByUrl(this.returnUrl);
+      this.router.navigateByUrl(this.targetUrl);
     }
   }
 
@@ -35,7 +35,7 @@ export class Login implements OnInit {
 
     try {
       await this.authService.signInWithGoogle();
-      this.router.navigateByUrl(this.returnUrl);
+      this.router.navigateByUrl(this.targetUrl);
     } catch (error: any) {
       this.setError(error?.message || 'Sign-in failed. Please try again.');
     } finally {
@@ -67,5 +67,23 @@ export class Login implements OnInit {
 
   private get returnUrl(): string {
     return this.route.snapshot.queryParamMap.get('returnUrl') || '/dashboard';
+  }
+
+  private get targetUrl(): string {
+    const returnUrl = this.returnUrl;
+
+    if (returnUrl === '/dashboard' || returnUrl === '/') {
+      return this.authService.getDefaultRoute();
+    }
+
+    if (returnUrl.startsWith('/super-admin') && !this.authService.isSuperAdmin) {
+      return '/dashboard';
+    }
+
+    if (!returnUrl.startsWith('/super-admin') && this.authService.isSuperAdmin) {
+      return '/super-admin/dashboard';
+    }
+
+    return returnUrl;
   }
 }

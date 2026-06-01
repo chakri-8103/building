@@ -1,86 +1,160 @@
-<div class="page-header">
-  <div>
-    <h1 class="page-title">Dashboard</h1>
-    <p class="page-subtitle">Live snapshot of active buildings, workers, and site cash flow.</p>
+<ng-container *ngIf="isSuperAdmin; else clientDashboard">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Super Admin Dashboard</h1>
+      <p class="page-subtitle">Software owner view for customers, subscriptions, and platform activity.</p>
+    </div>
+    <button class="btn btn-primary">Add Customer</button>
   </div>
-  <button class="btn btn-primary">Add Entry</button>
-</div>
 
-<div class="row g-3 mb-4">
-  <div class="col-md-3">
-    <div class="metric-card">
-      <div class="metric-label">Active Buildings</div>
-      <div class="metric-value">12</div>
-      <div class="metric-note">3 near completion</div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4 col-xl-2">
+      <div class="metric-card">
+        <div class="metric-label">Total Customers</div>
+        <div class="metric-value">{{ totalCustomers }}</div>
+        <div class="metric-note">Registry records</div>
+      </div>
     </div>
-  </div>
-  <div class="col-md-3">
-    <div class="metric-card">
-      <div class="metric-label">People On Site</div>
-      <div class="metric-value">86</div>
-      <div class="metric-note">74 present today</div>
+    <div class="col-md-4 col-xl-2">
+      <div class="metric-card">
+        <div class="metric-label">Active Customers</div>
+        <div class="metric-value">{{ activeCustomers }}</div>
+        <div class="metric-note">Can login</div>
+      </div>
     </div>
-  </div>
-  <div class="col-md-3">
-    <div class="metric-card">
-      <div class="metric-label">Today Payments</div>
-      <div class="metric-value">₹48K</div>
-      <div class="metric-note">6 transactions</div>
+    <div class="col-md-4 col-xl-2">
+      <div class="metric-card">
+        <div class="metric-label">Inactive Customers</div>
+        <div class="metric-value">{{ inactiveCustomers }}</div>
+        <div class="metric-note">Access blocked</div>
+      </div>
     </div>
-  </div>
-  <div class="col-md-3">
-    <div class="metric-card">
-      <div class="metric-label">Pending Advances</div>
-      <div class="metric-value">₹1.2L</div>
-      <div class="metric-note">Across 18 workers</div>
+    <div class="col-md-4 col-xl-2">
+      <div class="metric-card">
+        <div class="metric-label">Total Buildings</div>
+        <div class="metric-value">{{ superAdminSummary.totalBuildings }}</div>
+        <div class="metric-note">Across customers</div>
+      </div>
     </div>
-  </div>
-</div>
-
-<div class="row g-3">
-  <div class="col-lg-8">
-    <div class="panel-card">
-      <h2 class="panel-title">Recent Site Activity</h2>
-      <div class="table-responsive">
-        <table class="table align-middle">
-          <thead>
-            <tr>
-              <th>Building</th>
-              <th>Activity</th>
-              <th>Supervisor</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Green Heights</td>
-              <td>Slab casting completed</td>
-              <td>Ramesh</td>
-              <td><span class="status-pill status-success">Done</span></td>
-            </tr>
-            <tr>
-              <td>Lotus Residency</td>
-              <td>Electrical rough-in</td>
-              <td>Kiran</td>
-              <td><span class="status-pill status-info">Running</span></td>
-            </tr>
-            <tr>
-              <td>Metro Plaza</td>
-              <td>Material unloading</td>
-              <td>Salman</td>
-              <td><span class="status-pill status-warning">Pending</span></td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="col-md-4 col-xl-2">
+      <div class="metric-card">
+        <div class="metric-label">Total People</div>
+        <div class="metric-value">{{ superAdminSummary.totalPeople }}</div>
+        <div class="metric-note">Across customers</div>
+      </div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+      <div class="metric-card">
+        <div class="metric-label">Attendance Entries</div>
+        <div class="metric-value">{{ superAdminSummary.totalAttendanceEntries }}</div>
+        <div class="metric-note">Across customers</div>
       </div>
     </div>
   </div>
-  <div class="col-lg-4">
-    <div class="panel-card">
-      <h2 class="panel-title">Attendance Summary</h2>
-      <div class="summary-row"><span>Present</span><strong>74</strong></div>
-      <div class="summary-row"><span>Absent</span><strong>8</strong></div>
-      <div class="summary-row"><span>Half Day</span><strong>4</strong></div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="panel-card">
+        <h2 class="panel-title">Recently Added Customers</h2>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Company</th>
+                <th>Spreadsheet</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let account of authorizedAccounts">
+                <td>{{ account.role === 'super-admin' ? 'Software Owner' : account.companyName }}</td>
+                <td>{{ account.email }}</td>
+                <td>{{ account.companyName || '-' }}</td>
+                <td>{{ account.spreadsheetId || '-' }}</td>
+                <td>
+                  <span class="status-pill" [class.status-success]="account.status === 'active'" [class.status-warning]="account.status === 'inactive'">
+                    {{ account.role === 'super-admin' ? 'Super Admin' : account.status }}
+                  </span>
+                </td>
+              </tr>
+              <tr *ngIf="authorizedAccounts.length === 0">
+                <td colspan="5" class="text-muted">No registered customers found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="panel-card">
+        <h2 class="panel-title">Recent Activity</h2>
+        <div class="summary-row"><span>Customer registry</span><strong>MVP hardcoded</strong></div>
+        <div class="summary-row"><span>Login rule</span><strong>Registered email only</strong></div>
+        <div class="summary-row"><span>Data isolation</span><strong>Spreadsheet mapped</strong></div>
+      </div>
     </div>
   </div>
-</div>
+</ng-container>
+
+<ng-template #clientDashboard>
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Client Dashboard</h1>
+      <p class="page-subtitle">Pedha Mastri workspace for buildings, people, attendance, transactions, and reports.</p>
+    </div>
+    <button class="btn btn-primary">Add Entry</button>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="metric-card">
+        <div class="metric-label">Active Buildings</div>
+        <div class="metric-value">12</div>
+        <div class="metric-note">Your spreadsheet data</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="metric-card">
+        <div class="metric-label">People On Site</div>
+        <div class="metric-value">86</div>
+        <div class="metric-note">Client data only</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="metric-card">
+        <div class="metric-label">Today Payments</div>
+        <div class="metric-value">Rs. 48K</div>
+        <div class="metric-note">Own records only</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="metric-card">
+        <div class="metric-label">Pending Balance</div>
+        <div class="metric-value">Rs. 1.2L</div>
+        <div class="metric-note">Own records only</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="panel-card">
+        <h2 class="panel-title">My Account</h2>
+        <div class="summary-row"><span>Name</span><strong>{{ user?.displayName || '-' }}</strong></div>
+        <div class="summary-row"><span>Email</span><strong>{{ user?.email || '-' }}</strong></div>
+        <div class="summary-row"><span>Company</span><strong>{{ user?.companyName || '-' }}</strong></div>
+        <div class="summary-row"><span>Spreadsheet ID</span><strong>{{ user?.spreadsheetId || '-' }}</strong></div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="panel-card">
+        <h2 class="panel-title">Permissions</h2>
+        <div class="summary-row"><span>Client Modules</span><strong>Enabled</strong></div>
+        <div class="summary-row"><span>Customers</span><strong>Blocked</strong></div>
+        <div class="summary-row"><span>Other Customer Data</span><strong>Blocked</strong></div>
+      </div>
+    </div>
+  </div>
+</ng-template>

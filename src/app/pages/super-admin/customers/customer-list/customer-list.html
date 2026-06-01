@@ -1,0 +1,41 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Customers</h1>
+    <p class="page-subtitle">Manage Pedha Mastri accounts, Google access, and spreadsheet mapping.</p>
+  </div>
+  <button class="btn btn-primary">Add Customer</button>
+</div>
+
+<div class="panel-card">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Customer ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Company</th>
+          <th>Spreadsheet ID</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let customer of customers">
+          <td>{{ customer.customerId }}</td>
+          <td>{{ customer.name }}</td>
+          <td>{{ customer.email }}</td>
+          <td>{{ customer.companyName }}</td>
+          <td>{{ customer.spreadsheetId }}</td>
+          <td>
+            <span class="status-pill" [class.status-success]="customer.status === 'active'" [class.status-warning]="customer.status === 'inactive'">
+              {{ customer.status === 'active' ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="customers.length === 0">
+          <td colspan="6" class="text-muted">No customers added yet. MVP currently allows only the Super Admin email.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
